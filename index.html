@@ -234,3 +234,152 @@ footer {
       <h2>Missão do dia</h2>
       <p>Faça uma pergunta sobre algo que você gostaria de aprender.</p>
       <button onclick="showSection('assistant',document.querySelectorAll('.menu button')[2])">
+        
+Assistente</button>
+    </div>
+  </section>
+
+  <!-- APRENDER -->
+
+  <section id="learning" class="section">
+    <div class="card">
+      <h2>Aprender</h2>
+      <p>Desenvolva seus conhecimentos diariamente.</p>
+      <div class="message">
+        <h2>Missão de conhecimento</h2>
+        <p>Escolha um assunto novo para estudar hoje.</p>
+        <button onclick="addXP(10)">Concluir atividade (+10 XP)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSISTENTE -->
+
+  <section id="assistant" class="section">
+    <div class="card">
+      <h2>Assistente Nexus</h2>
+      <p>Faça uma pergunta ou registre uma ideia.</p>
+      <textarea id="question" placeholder="Digite sua pergunta..."></textarea>
+      <button onclick="saveQuestion()">Enviar pergunta</button>
+      <div id="answer" class="message answer"></div>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+
+  <section id="profile" class="section">
+    <div class="card">
+      <h2>Meu perfil</h2>
+      <p>Suas informações pessoais.</p>
+      <p>Nome: <strong id="profileName"></strong></p>
+      <button onclick="logout()">Sair do perfil</button>
+    </div>
+  </section>
+
+</section>
+
+</main>
+
+<footer>
+  NEXUS MIND • EVOLUA SUA MENTE
+</footer>
+
+<script>
+
+let xp = 110;
+let userName = localStorage.getItem("nexusUser") || "";
+
+function createProfile() {
+  const name = document.getElementById("userName").value.trim();
+
+  if (!name) {
+    alert("Digite seu nome para continuar.");
+    return;
+  }
+
+  userName = name;
+
+  localStorage.setItem("nexusUser", name);
+
+  openApp();
+}
+
+function openApp() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("app").style.display = "block";
+
+  document.getElementById("displayName").textContent = userName;
+  document.getElementById("profileName").textContent = userName;
+
+  updateStats();
+}
+
+function logout() {
+  localStorage.removeItem("nexusUser");
+  userName = "";
+
+  document.getElementById("welcome").style.display = "block";
+  document.getElementById("app").style.display = "none";
+}
+
+function showSection(id, button) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".menu button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+}
+
+function addXP(points) {
+  xp += points;
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById("xp").textContent = xp;
+
+  const level = Math.floor(xp / 100) + 1;
+
+  document.getElementById("level").textContent = level;
+  document.getElementById("days").textContent = 1;
+
+  const progress = xp % 100;
+
+  document.getElementById("progressBar").style.width = progress + "%";
+
+  document.getElementById("progressText").textContent =
+    progress + " XP para o próximo nível";
+}
+
+function saveQuestion() {
+  const question = document.getElementById("question").value.trim();
+
+  if (!question) {
+    alert("Digite uma pergunta.");
+    return;
+  }
+
+  document.getElementById("answer").textContent =
+    "Sua pergunta foi registrada: " + question;
+
+  addXP(5);
+
+  document.getElementById("question").value = "";
+}
+
+window.onload = function() {
+  if (userName) {
+    openApp();
+  }
+};
+
+</script>
+
+</body>
+</html>
