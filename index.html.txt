@@ -1,0 +1,236 @@
+index.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>NEXUS MIND</title>
+
+<style>
+:root {
+  --bg: #080d1c;
+  --panel: #111a30;
+  --blue: #3985ff;
+  --purple: #895cff;
+  --text: #f2f5ff;
+  --muted: #98a8c7;
+  --border: #253453;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg,#49b4ff,#a77aff);
+  color: transparent;
+  background-clip: text;
+}
+
+header span { color: var(--muted); font-size: 12px; }
+
+.container {
+  width: min(100% - 30px, 950px);
+  margin: 25px auto;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+h1 { font-size: 28px; margin-top: 5px; }
+h2 { font-size: 19px; }
+p { color: var(--muted); line-height: 1.6; }
+
+button {
+  border: 0;
+  padding: 13px 18px;
+  border-radius: 10px;
+  background: linear-gradient(100deg,var(--blue),var(--purple));
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+input, textarea {
+  width: 100%;
+  background: #080f20;
+  color: white;
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+textarea { min-height: 100px; resize: vertical; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: #0b1429;
+  padding: 15px 8px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: #65a8ff;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.stat small { color: var(--muted); }
+
+.progress {
+  height: 10px;
+  background: #253453;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress div {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,var(--blue),var(--purple));
+}
+
+.menu {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.menu button {
+  background: #182541;
+  font-size: 13px;
+}
+
+.menu button.active { background: var(--blue); }
+
+.section { display: none; }
+.section.active { display: block; }
+
+.message {
+  padding: 13px;
+  border-radius: 10px;
+  background: #0b1429;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.answer {
+  border-left: 3px solid var(--blue);
+  padding-left: 12px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(max-width:500px) {
+  .stats { grid-template-columns: repeat(3,1fr); }
+  .stat strong { font-size: 19px; }
+  h1 { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXUS MIND</div>
+  <span>EVOLUA SUA MENTE</span>
+</header>
+
+<main class="container">
+
+<!-- CADASTRO -->
+
+<section id="welcome" class="card">
+  <h1>Bem-vindo ao Nexus Mind</h1>
+  <p>Um espaço para aprender, desenvolver suas ideias e evoluir todos os dias.</p>
+
+  <h2>Vamos começar?</h2>
+  <input id="userName" placeholder="Como podemos chamar você?">
+  <button onclick="createProfile()">Criar meu perfil</button>
+</section>
+
+<!-- APLICATIVO -->
+
+<section id="app" style="display:none">
+
+  <div class="card">
+    <h1>Olá, <span id="displayName">Usuário</span>!</h1>
+    <p>Sua jornada de conhecimento continua.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="xp">110</strong>
+        <small>XP total</small>
+      </div>
+      <div class="stat">
+        <strong id="level">1</strong>
+        <small>Nível</small>
+      </div>
+      <div class="stat">
+        <strong id="days">1</strong>
+        <small>Jornada</small>
+      </div>
+    </div>
+
+    <p>Progresso para o próximo nível</p>
+    <div class="progress"><div id="progressBar"></div></div>
+    <small id="progressText">110 XP</small>
+  </div>
+
+  <nav class="menu">
+    <button class="active" onclick="showSection('home',this)">Início</button>
+    <button onclick="showSection('learning',this)">Aprender</button>
+    <button onclick="showSection('assistant',this)">Assistente</button>
+    <button onclick="showSection('profile',this)">Meu perfil</button>
+  </nav>
+
+  <!-- INÍCIO -->
+
+  <section id="home" class="section active">
+    <div class="card">
+      <h2>Seu painel de evolução</h2>
+      <p>Pequenos passos todos os dias podem transformar seu futuro.</p>
+      <h2>Missão do dia</h2>
+      <p>Faça uma pergunta sobre algo que você gostaria de aprender.</p>
+      <button onclick="showSection('assistant',document.querySelectorAll('.menu button')[2])">
